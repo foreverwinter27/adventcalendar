@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fce7f0" />
+  <title>advent calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://open.spotify.com" crossorigin />
+  <link rel="preconnect" href="https://sdk.scdn.co" crossorigin />
+  <link rel="dns-prefetch" href="https://open.spotify.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header class="fairy-lights-wrap hidden" id="fairy-lights-wrap" aria-hidden="true">
+    <svg class="fairy-wire" viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,10 Q180,58 360,16 T720,18 T1080,16 T1440,12" fill="none" stroke="#7c566d" stroke-width="3" />
+    </svg>
+    <div id="fairy-bulbs" class="fairy-bulbs"></div>
+  </header>
+
+  <button id="menu-toggle-btn" class="menu-toggle-btn" aria-expanded="false" aria-controls="side-settings" title="open calendar menu">
+    ☰ menu
+  </button>
+
+  <aside class="side-settings is-collapsed" id="side-settings" aria-label="calendar controls">
+    <div class="side-settings-head">
+      <span class="side-settings-title">calendar menu</span>
+      <button id="menu-close-btn" class="menu-close-btn" aria-label="close menu">✕</button>
+    </div>
+    <span id="progress-badge" class="pill-btn static-pill">0 / 24 opened</span>
+    <button id="sound-toggle" class="pill-btn" title="toggle cozy chimes">sound: on</button>
+    <button id="preview-toggle" class="pill-btn" hidden title="unlock all days for previewing">preview mode: on</button>
+
+    <div class="led-control-box">
+      <label class="led-label" for="led-preset">led lights</label>
+      <select id="led-preset" class="led-select">
+        <option value="off" selected>off</option>
+        <option value="classic">normal festive</option>
+        <option value="purple-green">purple &amp; green</option>
+      </select>
+    </div>
+
+    <button id="reset-progress" class="pill-btn subtle-btn" title="reset opened doors">reset</button>
+  </aside>
+
+  <div id="floating-shark-pet" class="floating-pet hidden" title="drag me anywhere or click to pet">
+    <div id="pet-speech" class="pet-speech hidden">hi!</div>
+    <div id="pet-hearts-layer" class="pet-hearts-layer"></div>
+    <img id="pet-feeding-cookie" class="pet-feeding-cookie hidden" src="assets/sprites/cookie.png" alt="cookie" />
+    <img id="floating-shark-img" src="assets/sprites/shark_egg.png" alt="desk shark buddy" draggable="false" />
+    <span class="pet-tag" id="floating-pet-tag">desk shark</span>
+    <div class="pet-mini-actions" aria-label="shark actions">
+      <button id="pet-action-pet" title="pet shark" aria-label="pet">♥</button>
+      <button id="pet-action-feed" title="feed tiny cookie" aria-label="feed">🍪</button>
+      <button id="pet-action-name" title="rename shark" aria-label="rename">✎</button>
+    </div>
+  </div>
+
+  <main class="stage-viewport" id="stage-viewport">
+    <div class="house-camera" id="house-camera">
+      <div class="house-wrapper" id="house-wrapper">
+        <img
+          src="assets/house.png"
+          alt="cozy illustrated 24-day christmas advent calendar"
+          class="house-image"
+          id="house-image"
+          draggable="false"
+        />
+        <div class="doors-layer" id="doors-layer"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="swipe-hint" id="swipe-hint" aria-hidden="true"><span class="sw-arrow l">‹</span> swipe to explore <span class="sw-arrow">›</span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><i id="scroll-progress-thumb"></i></div>
+
+  <div class="door-stage-overlay hidden" id="door-stage-overlay">
+    <div class="door-stage-backdrop"></div>
+    <div class="door-stage-card" id="door-stage-card">
+      <div class="door-stage-badge" id="door-stage-badge">december 1</div>
+      <div class="animated-portal" id="animated-portal"></div>
+      <p class="door-stage-caption" id="door-stage-caption">opening...</p>
+    </div>
+  </div>
+
+  <div class="surprise-modal hidden" id="surprise-modal" role="dialog" aria-modal="true">
+    <div class="surprise-backdrop" id="surprise-backdrop"></div>
+    <div class="surprise-card" id="surprise-card">
+      <button class="close-modal-btn" id="close-modal-btn" aria-label="close">✕</button>
+      <div class="surprise-header">
+        <span class="day-chip" id="modal-day-chip">december 1</span>
+        <h2 id="modal-title">title</h2>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+      </div>
+      <div class="surprise-body" id="surprise-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/media/coloring-page-data.js"></script>
+  <script src="surprises.js"></script>
+  <script src="extras.js"></script>
+  <script src="wordlist.js"></script>
+  <script src="wordhunt.js"></script>
+  <script src="lights.js"></script>
+  <script src="anagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
